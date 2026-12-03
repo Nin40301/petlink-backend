@@ -6,7 +6,10 @@
 
 import { Request, Response, NextFunction } from 'express';
 
-const JWT_SECRET = process.env.JWT_SECRET || 'petlink-secret-2024';
+const JWT_SECRET = process.env.JWT_SECRET;
+if (!JWT_SECRET) {
+  throw new Error('JWT_SECRET não definida. Crie um arquivo .env com JWT_SECRET=uma-chave-longa-e-aleatoria');
+}
 
 // =============================================
 // JWT manual (sem dependência de jsonwebtoken)
